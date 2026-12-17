@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÆTHER JOKI — Arknights: Endfield Joki Service</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0e14',
+                        slatepanel: '#121722',
+                        amberaccent: '#f5b700',
+                        amberhover: '#ffca28',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Tactical Sci-Fi Background & Utilities */
+        body {
+            background-color: #0b0e14;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 183, 0, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(18, 23, 34, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-active {
+            background: rgba(18, 23, 34, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 183, 0, 0.45);
+            box-shadow: 0 0 28px -8px rgba(245, 183, 0, 0.25);
+        }
+
+        .view-section {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amberaccent selection:text-obsidian">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-lg bg-amberaccent text-obsidian flex items-center justify-center font-display font-bold text-xl shadow-lg shadow-amberaccent/20 group-hover:scale-105 transition">
+                    Æ
+                </div>
+                <div>
+                    <div class="font-display font-bold tracking-wider text-white text-base sm:text-lg leading-none">
+                        ÆTHER <span class="text-amberaccent">JOKI</span>
+                    </div>
+                    <div class="text-[10px] sm:text-xs text-slate-400 tracking-wide mt-1">
+                        Reliable • Safe • Professional
+                    </div>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <button onclick="navigateTo('home')" class="hover:text-amberaccent transition">Home</button>
+                <a href="#catatan-penting" class="hover:text-amberaccent transition">Catatan Penting</a>
+                <a href="#kontak" class="hover:text-amberaccent transition">Kontak</a>
+            </nav>
+
+            <!-- Quick WhatsApp Button -->
+            <a href="https://wa.me/6283129001823" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-lg bg-amberaccent hover:bg-amberhover text-obsidian font-semibold text-xs sm:text-sm transition shadow-lg shadow-amberaccent/15">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.983-1.41A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 0 1-4.132-1.151l-.296-.179-3.076.87.878-2.999-.192-.307A7.962 7.962 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+                </svg>
+                <span class="hidden sm:inline">WhatsApp Admin</span>
+                <span class="sm:hidden">WA Admin</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- VIEW 1: HOME (PILIH GAME) -->
+        <section id="view-home" class="view-section">
+            <!-- Hero -->
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amberaccent/30 bg-amberaccent/10 text-amberaccent text-xs font-semibold tracking-wider uppercase mb-5">
+                    <span class="w-2 h-2 rounded-full bg-amberaccent animate-pulse"></span>
+                    Endfield Operations Ready
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+                    ÆTHER <span class="text-amberaccent">JOKI</span><br>
+                    <span class="text-xl sm:text-3xl font-semibold text-slate-200">Arknights: Endfield Joki Service</span>
+                </h1>
+                <p class="mt-4 text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                    Progress lebih mudah, nikmati game tanpa grind berlebih! Layanan aman, tepat waktu, dan dikerjakan oleh pemain berpengalaman.
+                </p>
+            </div>
+
+            <!-- Game Selection Grid -->
+            <div class="mb-6 flex items-center justify-between">
+                <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-wide flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-amberaccent rounded-full inline-block"></span>
+                    Pilih Game
+                </h2>
+                <span class="text-xs text-slate-400">1 Game Tersedia</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Active Game Card: Arknights: Endfield -->
+                <button onclick="navigateTo('categories')"
+                        class="glass-card-active rounded-2xl p-6 sm:p-8 text-left group hover:border-amberaccent transition relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-36 h-36 bg-amberaccent/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-amberaccent/20 transition"></div>
+                    <div class="flex items-start justify-between gap-4 relative z-10">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-4">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Tersedia
+                            </span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-amberaccent transition">
+                                Arknights: Endfield
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-400">
+                                Rawat Akun, Burn Sanity, Build Operator, serta layanan lanjutan lainnya.
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-amberaccent/10 border border-amberaccent/30 flex items-center justify-center text-amberaccent shrink-0 group-hover:bg-amberaccent group-hover:text-obsidian transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs sm:text-sm relative z-10">
+                        <span class="text-slate-300 font-medium">Klik untuk melihat kategori layanan</span>
+                        <span class="text-amberaccent font-semibold">Buka Katalog →</span>
+                    </div>
+                </button>
+
+                <!-- Disabled Placeholder Card -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 text-left opacity-60 cursor-not-allowed relative overflow-hidden">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-slate-700/60 text-slate-300 border border-white/10 mb-4">
+                                Segera Hadir
+                            </span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-300">
+                                Game Lainnya
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-500">
+                                Layanan untuk game tambahan akan ditampilkan di sini setelah siap beroperasi.
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-500 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 text-xs sm:text-sm text-slate-500">
+                        Nantikan update katalog berikutnya
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: SERVICE CATEGORIES (ARKNIGHTS: ENDFIELD) -->
+        <section id="view-categories" class="view-section hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div>
+                    <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-amberaccent transition mb-3">
+                        ← Kembali ke Pilih Game
+                    </button>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+                        Arknights: <span class="text-amberaccent">Endfield</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Pilih kategori layanan yang Anda butuhkan.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Category 1: Rawat Akun (Active) -->
+                <button onclick="navigateTo('rawat-akun')"
+                        class="glass-card-active rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-amberaccent/15 text-amberaccent border border-amberaccent/30 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                Tersedia
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-amberaccent transition">
+                            Rawat Akun
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Paket Basic, Standard, dan Premium untuk Daily Mission, Burn Sanity, & Build Operator.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-amberaccent flex items-center justify-between">
+                        <span>Lihat 3 Paket</span>
+                        <span>→</span>
+                    </div>
+                </button>
+
+                <!-- Category 2: Pabrik / AIC -->
+                <button onclick="openPlaceholder('Pabrik / AIC')"
+                        class="glass-card rounded-2xl p-6 text-left flex flex-col justify-between hover:border-white/25 transition group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-white/5 text-slate-300 border border-white/10 flex items-center justify-center group-hover:text-amberaccent transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-700/60 text-slate-300 border border-white/10">
+                                Segera Hadir
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-200 group-hover:text-white transition">
+                            Pabrik / AIC
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Pengelolaan Core AIC, Sub AIC, Mining, dan optimasi pabrik.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 text-xs font-medium text-slate-400">
+                        Sedang disiapkan →
+                    </div>
+                </button>
+
+                <!-- Category 3: Exploration -->
+                <button onclick="navigateTo('exploration')"
+                        class="glass-card-active rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-amberaccent/15 text-amberaccent border border-amberaccent/30 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                </svg>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                Aktif
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-amberaccent transition">
+                            Exploration
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Jasa 100% Aurylene & Chest untuk region Valley IV (6 Area) dan Wuling (12 Area).
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-amberaccent flex items-center justify-between">
+                        <span>Lihat Valley IV & Wuling</span>
+                        <span>→</span>
+                    </div>
+                </button>
+
+                <!-- Category 4: Event (Active) -->
+                <button onclick="navigateTo('event')"
+                        class="glass-card-active rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-amberaccent/15 text-amberaccent border border-amberaccent/30 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                </svg>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                Aktif
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-amberaccent transition">
+                            Event
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Umbral Monument (9 Seri), Echoes of War (20 Stage), & Etchspace Salvage.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-amberaccent flex items-center justify-between">
+                        <span>Lihat 3 Mode Event</span>
+                        <span>→</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: PLACEHOLDER (COMING SOON) -->
+        <section id="view-placeholder" class="view-section hidden">
+            <div class="glass-card rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto">
+                <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 text-amberaccent flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-slate-700/60 text-slate-300 border border-white/10 mb-3">
+                    Segera Hadir
+                </span>
+                <h2 id="placeholder-title" class="font-display text-2xl sm:text-3xl font-bold text-white">Layanan</h2>
+                <p id="placeholder-desc" class="text-sm text-slate-400 mt-2 max-w-md mx-auto">
+                    Layanan ini sedang disiapkan. Hubungi WhatsApp untuk request khusus.
+                </p>
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="navigateTo('categories')"
+                            class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-sm font-semibold border border-white/10 transition">
+                        ← Kembali ke Kategori
+                    </button>
+                    <a id="placeholder-wa-link" href="https://wa.me/6283129001823" target="_blank" rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-xl bg-amberaccent hover:bg-amberhover text-obsidian text-sm font-bold transition shadow-lg shadow-amberaccent/15">
+                        Tanya Admin via WhatsApp →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: RAWAT AKUN PACKAGES -->
+        <section id="view-rawat-akun" class="view-section hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div>
+                    <button onclick="navigateTo('categories')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-amberaccent transition mb-3">
+                        ← Kembali ke Kategori
+                    </button>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+                        Layanan <span class="text-amberaccent">Rawat Akun</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Pilih paket dan durasi perawatan akun sesuai kebutuhan Anda.</p>
+                </div>
+            </div>
+
+            <!-- Packages Grid (Populated by JS) -->
+            <div id="packages-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Populated by renderPackages() -->
+            </div>
+        </section>
+
+        <!-- VIEW 5: EXPLORATION PACKAGES -->
+        <section id="view-exploration" class="view-section hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <button onclick="navigateTo('categories')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-amberaccent transition mb-3">
+                        ← Kembali ke Kategori
+                    </button>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+                        Layanan <span class="text-amberaccent">Exploration</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Pilih region dan area eksplorasi yang ingin diselesaikan.</p>
+                </div>
+            </div>
+
+            <!-- Main Facility & Important Note Banner -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 mb-8 border-amberaccent/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amberaccent/15 border border-amberaccent/30 flex items-center justify-center text-amberaccent shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase tracking-wider font-bold text-amberaccent">Fasilitas Utama</div>
+                        <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">Aurylene & Chest (100% sesuai area yang dipilih)</div>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            <span class="text-amberaccent font-semibold">Catatan:</span> Area harus sudah terbuka. Jika belum, dikenakan biaya tambahan jasa Story/Quest.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Region Tabs -->
+            <div class="flex items-center gap-3 mb-6">
+                <button id="tab-valley" onclick="switchExplorationTab('valley')"
+                        class="px-5 py-2.5 rounded-xl font-display font-bold text-sm transition border bg-amberaccent text-obsidian border-amberaccent shadow-lg shadow-amberaccent/15">
+                    Valley IV <span class="text-xs font-normal opacity-80 ml-1">(6 Area)</span>
+                </button>
+                <button id="tab-wuling" onclick="switchExplorationTab('wuling')"
+                        class="px-5 py-2.5 rounded-xl font-display font-bold text-sm transition border bg-white/5 text-slate-300 border-white/10 hover:border-amberaccent/50 hover:text-white">
+                    Wuling <span class="text-xs font-normal opacity-80 ml-1">(12 Area)</span>
+                </button>
+            </div>
+
+            <!-- Exploration Content Container -->
+            <div id="exploration-content">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+        <!-- VIEW 6: EVENT PACKAGES (UMBRAL MONUMENT, ECHOES OF WAR, ETCHSPACE SALVAGE) -->
+        <section id="view-event" class="view-section hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <button onclick="navigateTo('categories')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-amberaccent transition mb-3">
+                        ← Kembali ke Kategori
+                    </button>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+                        Layanan <span class="text-amberaccent">Event</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Pilih mode event permanen yang ingin Anda selesaikan.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Event Tabs -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
+                <button id="event-tab-umbral" onclick="switchEventTab('umbral')"
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition border bg-amberaccent text-obsidian border-amberaccent shadow-lg shadow-amberaccent/15">
+                    Umbral Monument <span class="font-normal opacity-80 ml-1">(9 Seri)</span>
+                </button>
+                <button id="event-tab-echoes" onclick="switchEventTab('echoes')"
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition border bg-white/5 text-slate-300 border-white/10 hover:border-amberaccent/50 hover:text-white">
+                    Echoes of War <span class="font-normal opacity-80 ml-1">(20 Stage)</span>
+                </button>
+                <button id="event-tab-etchspace" onclick="switchEventTab('etchspace')"
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition border bg-white/5 text-slate-300 border-white/10 hover:border-amberaccent/50 hover:text-white">
+                    Etchspace Salvage
+                </button>
+            </div>
+
+            <!-- Dynamic Event Info Banner -->
+            <div id="event-info-banner" class="glass-card rounded-2xl p-5 sm:p-6 mb-8 border-amberaccent/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Populated by renderEventContent() -->
+            </div>
+
+            <!-- Event Content Grid -->
+            <div id="event-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by renderEventContent() -->
+            </div>
+        </section>
+
+        <!-- ================= IMPORTANT NOTES & CONTACT ================= -->
+        <section id="catatan-penting" class="mt-16 pt-12 border-t border-white/10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Important Notes -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-amberaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Catatan Penting
+                    </h3>
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amberaccent mt-0.5">•</span>
+                            <span>Harga dapat berubah tergantung tingkat kesulitan dan kondisi akun.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amberaccent mt-0.5">•</span>
+                            <span>Fresh Account (pengerjaan dari awal) dikenakan biaya tambahan.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amberaccent mt-0.5">•</span>
+                            <span>Request khusus dapat didiskusikan melalui DM/WhatsApp.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amberaccent mt-0.5">•</span>
+                            <span>Pastikan akun tidak sedang digunakan selama proses joki.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Card -->
+                <div id="kontak" class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Kontak Resmi</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mb-5">
+                            Ada pertanyaan soal paket atau ingin request khusus? Hubungi admin kami langsung via WhatsApp.
+                        </p>
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">ÆTHER JOKI — WhatsApp Admin</div>
+                                <div class="font-display text-xl font-bold text-amberaccent tracking-wide mt-0.5">083129001823</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/6283129001823" target="_blank" rel="noopener noreferrer"
+                       class="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amberaccent hover:bg-amberhover text-obsidian font-semibold text-sm transition">
+                        Hubungi WhatsApp Admin →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            © 2026 <span class="text-slate-300 font-semibold">ÆTHER JOKI</span> — Arknights: Endfield Joki Service. Reliable • Safe • Professional.
+        </div>
+    </footer>
+
+    <!-- ================= ORDER MODAL (WHATSAPP CHECKOUT) ================= -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card border-amberaccent/40 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl view-section">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-white">Konfirmasi Pesanan</h3>
+                    <p class="text-xs text-slate-400">Lengkapi data di bawah untuk lanjut ke WhatsApp</p>
+                </div>
+                <button onclick="closeOrderModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div class="rounded-xl bg-amberaccent/10 border border-amberaccent/30 p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <div id="modal-service-label" class="text-[11px] uppercase tracking-wider font-semibold text-amberaccent">Rawat Akun</div>
+                        <div id="modal-pkg-name" class="font-display text-lg font-bold text-white">Standard Package</div>
+                        <div id="modal-pkg-duration" class="text-xs text-slate-300 mt-0.5">Durasi: Monthly</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-[11px] text-slate-400">Total Harga</div>
+                        <div id="modal-pkg-price" class="font-display text-xl font-bold text-amberaccent">Rp90.000</div>
+                    </div>
+                </div>
+
+                <!-- Order Form -->
+                <form onsubmit="submitOrderToWhatsApp(event)" class="space-y-4">
+                    <div>
+                        <label for="input-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            Nama / Username <span class="text-amberaccent">*</span>
+                        </label>
+                        <input id="input-name" type="text" required placeholder="Contoh: Raka / Dr. Endmin"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amberaccent transition">
+                    </div>
+
+                    <!-- Request Tambahan (Khusus Paket Premium Rawat Akun) -->
+                    <div id="request-field-wrapper" class="hidden">
+                        <label for="input-request" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            Request Tambahan (Lokasi Burn Sanity / Nama Operator)
+                        </label>
+                        <input id="input-request" type="text" placeholder="Contoh: Farm LMD / Build Chen Qianyu"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amberaccent transition">
+                    </div>
+
+                    <!-- Pilih Jumlah Stage (Khusus Event Umbral Monument) -->
+                    <div id="stage-count-wrapper" class="hidden">
+                        <label id="stage-count-label" for="input-stage-count" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            Jumlah Stage (Normal & Hard — Rp5.000 / Stage)
+                        </label>
+                        <select id="input-stage-count" onchange="updateEventModalTotal()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slatepanel border border-white/10 text-white text-sm focus:outline-none focus:border-amberaccent transition">
+                        </select>
+                    </div>
+
+                    <!-- Pilih Tingkat Kesulitan (Khusus Echoes of War) -->
+                    <div id="difficulty-wrapper" class="hidden">
+                        <label for="input-difficulty" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            Pilih Tingkat Kesulitan
+                        </label>
+                        <select id="input-difficulty" onchange="updateEchoesModalDetail()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slatepanel border border-white/10 text-white text-sm focus:outline-none focus:border-amberaccent transition">
+                            <option value="Normal" class="bg-slatepanel text-white">Normal — Rp3.000</option>
+                            <option value="Hard" class="bg-slatepanel text-white">Hard — Rp5.000</option>
+                            <option value="Brutal" class="bg-slatepanel text-white">Brutal — Rp7.000</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="input-notes" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            Catatan (opsional)
+                        </label>
+                        <textarea id="input-notes" rows="2" placeholder="Tambahkan catatan lain jika ada..."
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amberaccent transition resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-3">
+                        <button type="button" onclick="closeOrderModal()"
+                                class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-semibold transition">
+                            Batal
+                        </button>
+                        <button type="submit"
+                                class="px-5 py-2.5 rounded-xl bg-amberaccent hover:bg-amberhover text-obsidian text-sm font-bold transition shadow-lg shadow-amberaccent/20">
+                            Kirim ke WhatsApp →
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const WA_NUMBER = '6283129001823';
+
+        // Data Paket Rawat Akun
+        const rawatAkunPackages = [
+            {
+                id: 'basic',
+                name: 'Basic Package',
+                badge: 'Hemat',
+                note: 'Cocok untuk menjaga progres harian tetap aman.',
+                highlight: false,
+                selectedIndex: 0,
+                facilities: [
+                    'Daily Mission Only'
+                ],
+                durations: [
+                    { label: 'Daily', price: 'Rp3.000' },
+                    { label: 'Weekly', price: 'Rp20.000' },
+                    { label: 'Monthly', price: 'Rp70.000' },
+                    { label: 'Per Patch', price: 'Rp100.000' }
+                ]
+            },
+            {
+                id: 'standard',
+                name: 'Standard Package',
+                badge: 'Populer',
+                note: 'Pilihan ideal untuk progres konsisten setiap hari.',
+                highlight: true,
+                selectedIndex: 2,
+                facilities: [
+                    'Daily Mission',
+                    'Burn Sanity (Request Location)'
+                ],
+                durations: [
+                    { label: 'Daily', price: 'Rp5.000' },
+                    { label: 'Weekly', price: 'Rp30.000' },
+                    { label: 'Monthly', price: 'Rp90.000' },
+                    { label: 'Per Patch', price: 'Rp130.000' }
+                ]
+            },
+            {
+                id: 'premium',
+                name: 'Premium Package',
+                badge: 'Terlengkap',
+                note: 'Perawatan penuh termasuk build operator pilihan Anda.',
+                highlight: false,
+                selectedIndex: 1,
+                facilities: [
+                    'Daily Mission',
+                    'Weekly Mission',
+                    'Burn Sanity (Request Location)',
+                    'Build Operator (Request Operator)'
+                ],
+                durations: [
+                    { label: 'Weekly', price: 'Rp50.000' },
+                    { label: 'Monthly', price: 'Rp150.000' },
+                    { label: 'Per Patch', price: 'Rp185.000' }
+                ]
+            }
+        ];
+
+        // Data Paket Exploration (Valley IV & Wuling)
+        const explorationData = {
+            valley: {
+                title: 'Valley IV (Lembah IV)',
+                bundle: {
+                    name: 'Full Valley IV (6 Area)',
+                    price: 'Rp200.000',
+                    normalPrice: 'Rp220.000',
+                    savings: 'Hemat Rp20.000',
+                    facility: 'Aurylene & Chest (100% semua area Valley IV)'
+                },
+                areas: [
+                    { name: 'The Hub', price: 'Rp60.000' },
+                    { name: 'Origin Lodespring', price: 'Rp45.000' },
+                    { name: 'Originium Science Park', price: 'Rp40.000' },
+                    { name: 'Power Plateau', price: 'Rp30.000' },
+                    { name: 'Aburrey Quarry', price: 'Rp30.000' },
+                    { name: 'Valley Pass', price: 'Rp15.000' }
+                ]
+            },
+            wuling: {
+                title: 'Wuling',
+                bundle: {
+                    name: 'Full Wuling (12 Area)',
+                    price: 'Rp475.000',
+                    normalPrice: 'Rp505.000',
+                    savings: 'Hemat Rp30.000',
+                    facility: 'Aurylene & Chest (100% semua area Wuling)'
+                },
+                areas: [
+                    { name: 'Wuling City', price: 'Rp80.000' },
+                    { name: "Si's Painting", price: 'Rp70.000' },
+                    { name: 'North Wuling Exclusion Zone', price: 'Rp60.000' },
+                    { name: 'Dam Old', price: 'Rp50.000' },
+                    { name: 'Marker Stone', price: 'Rp35.000' },
+                    { name: 'Jingyu Valley', price: 'Rp35.000' },
+                    { name: 'Yinglung Pass', price: 'Rp30.000' },
+                    { name: 'Snowy Forest', price: 'Rp30.000' },
+                    { name: 'Test Area', price: 'Rp30.000' },
+                    { name: 'Qingbo Stockade', price: 'Rp30.000' },
+                    { name: 'Sword Vault Dale', price: 'Rp30.000' },
+                    { name: 'Suming', price: 'Rp25.000' }
+                ]
+            }
+        };
+
+        let activeExplorationRegion = 'valley';
+        let activeEventTab = 'umbral';
+
+        // Data Echoes of War (20 Stage)
+        const echoesStages = [
+            'Silver Watercutter',
+            'Old Tales of the Wild',
+            "Skirmishers' Æthillu",
+            'Age of Axes',
+            'Pulverizing Ammunition',
+            'Scars of Landbreaking',
+            'Howling of Undying Beasts',
+            'Brief History of War',
+            'Buried Frontlines',
+            'Wall of Shields',
+            'Grievously Besieged',
+            'Inorganic Fervor',
+            'Powerful Decapitation',
+            'Beastly Schemes',
+            'Blightshade File: Thunderclap',
+            'Glaiver File: Yinglung',
+            'Beast File: Qingbo Stockade',
+            'Dominance File: Howler',
+            'Siege File: Heavy Armor',
+            'Pierced File: Ballista'
+        ];
+
+        // Data Etchspace Salvage
+        const etchspacePackages = [
+            {
+                id: 'etchspace-awal',
+                name: 'Etchspace Salvage — Dari Awal',
+                badge: 'Full Progress',
+                price: 'Rp50.000',
+                desc: 'Pengerjaan lengkap dari nol hingga selesai sesuai progres mode.',
+                highlight: true
+            },
+            {
+                id: 'etchspace-mid-end',
+                name: 'Etchspace Salvage — Mid-End',
+                badge: 'Lanjutan',
+                price: 'Rp15.000 – Rp20.000',
+                desc: 'Menyesuaikan sisa progres akun Anda (konfirmasi final via WhatsApp).',
+                highlight: false
+            }
+        ];
+
+        // Data Event Umbral Monument (9 Seri)
+        const umbralEvents = [
+            {
+                id: 'despot-weaponized',
+                name: 'Despot Weaponized',
+                badge: 'Terbaru • Boss',
+                stageLabel: '2 Boss',
+                subtitle: 'Triaggelos & Nefarith (Monumental Revelation: Tyranny).',
+                stageCount: 2,
+                unitLabel: 'Boss',
+                pricePerStage: 15000
+            },
+            {
+                id: 'murmurs-of-the-deep-forest',
+                name: 'Murmurs of the Deep Forest',
+                badge: 'Umbral',
+                stageLabel: '4 Stage',
+                subtitle: 'Monumental Etching: Forest of Maras.',
+                stageCount: 4,
+                pricePerStage: 5000
+            },
+            {
+                id: 'marked-by-dark-shadows',
+                name: 'Marked by Dark Shadows',
+                badge: 'Umbral',
+                stageLabel: '4 Stage',
+                subtitle: 'Monumental Etching: Shadow Marked.',
+                stageCount: 4,
+                pricePerStage: 5000
+            },
+            {
+                id: 'howlers-of-the-crag',
+                name: 'Howlers of the Crag',
+                badge: 'Umbral',
+                stageLabel: '4 Stage',
+                subtitle: 'Monumental Etching: Beastly Howl.',
+                stageCount: 4,
+                pricePerStage: 5000
+            },
+            {
+                id: 'contention-of-deathly-silences',
+                name: 'Contention of Deathly Silences',
+                badge: 'Umbral',
+                stageLabel: '6 Stage',
+                subtitle: 'Monumental Etching: Dirge of Grief.',
+                stageCount: 6,
+                pricePerStage: 5000
+            },
+            {
+                id: 'turbidity-manifest',
+                name: 'Turbidity Manifest',
+                badge: 'Umbral',
+                stageLabel: '6 Stage',
+                subtitle: 'Monumental Etching: Corrupting Surge.',
+                stageCount: 6,
+                pricePerStage: 5000
+            },
+            {
+                id: 'searing-scars',
+                name: 'Searing Scars',
+                badge: 'Umbral',
+                stageLabel: '3 Stage',
+                subtitle: 'Monumental Etching: Scorch Mark.',
+                stageCount: 3,
+                pricePerStage: 5000
+            },
+            {
+                id: 'inorganic-construct',
+                name: 'Inorganic Construct',
+                badge: 'Umbral',
+                stageLabel: '3 Stage',
+                subtitle: 'Monumental Etching: Old Wounds.',
+                stageCount: 3,
+                pricePerStage: 5000
+            },
+            {
+                id: 'those-forsaken-by-the-land',
+                name: 'Those Forsaken by the Land',
+                badge: 'Umbral',
+                stageLabel: '3 Stage',
+                subtitle: 'Monumental Etching: Old Wounds.',
+                stageCount: 3,
+                pricePerStage: 5000
+            }
+        ];
+
+        let activeOrder = {
+            serviceLabel: '',
+            packageId: '',
+            packageName: '',
+            duration: '',
+            price: ''
+        };
+
+        // Helper format Rupiah
+        function formatRupiah(num) {
+            return 'Rp' + Number(num).toLocaleString('id-ID');
+        }
+
+        // Navigasi antar halaman (SPA View Switcher)
+        function navigateTo(viewName) {
+            const views = ['home', 'categories', 'placeholder', 'rawat-akun', 'exploration', 'event'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) {
+                    if (v === viewName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Ganti tab Event (Umbral / Echoes / Etchspace)
+        function switchEventTab(tabKey) {
+            activeEventTab = tabKey;
+
+            const tabs = {
+                umbral: document.getElementById('event-tab-umbral'),
+                echoes: document.getElementById('event-tab-echoes'),
+                etchspace: document.getElementById('event-tab-etchspace')
+            };
+            const activeClasses = ['bg-amberaccent', 'text-obsidian', 'border-amberaccent', 'shadow-lg', 'shadow-amberaccent/15'];
+            const inactiveClasses = ['bg-white/5', 'text-slate-300', 'border-white/10', 'hover:border-amberaccent/50', 'hover:text-white'];
+
+            Object.keys(tabs).forEach(key => {
+                const el = tabs[key];
+                if (!el) return;
+                if (key === tabKey) {
+                    el.classList.add(...activeClasses);
+                    el.classList.remove(...inactiveClasses);
+                } else {
+                    el.classList.remove(...activeClasses);
+                    el.classList.add(...inactiveClasses);
+                }
+            });
+
+            renderEventContent();
+        }
+
+        // Render konten Event berdasarkan tab aktif
+        function renderEventContent() {
+            const container = document.getElementById('event-content');
+            const banner = document.getElementById('event-info-banner');
+            if (!container || !banner) return;
+
+            if (activeEventTab === 'umbral') {
+                banner.innerHTML = `
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amberaccent/15 border border-amberaccent/30 flex items-center justify-center text-amberaccent shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider font-bold text-amberaccent">Info Tarif Umbral Monument</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">
+                                Despot Weaponized: Rp15.000 / Boss • Seri Lainnya: Rp5.000 / Stage (Normal & Hard)
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                                Anda dapat memilih jumlah Boss (untuk <strong>Despot Weaponized</strong>) maupun jumlah Stage (untuk seri lainnya) saat konfirmasi pesanan.
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+                container.innerHTML = umbralEvents.map(ev => {
+                    const isDespot = ev.id === 'despot-weaponized';
+                    const cardClass = isDespot ? 'glass-card-active' : 'glass-card hover:border-amberaccent/40 transition';
+                    const unitText = ev.unitLabel ? ev.unitLabel.toLowerCase() : 'stage';
+                    const priceDisplay = `${formatRupiah(ev.pricePerStage)} <span class="text-xs font-normal text-slate-400">/ ${unitText}</span>`;
+                    const badgeClass = isDespot
+                        ? 'bg-amberaccent text-obsidian'
+                        : 'bg-white/5 text-slate-300 border border-white/10';
+
+                    return `
+                        <div class="${cardClass} rounded-2xl p-5 flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-start justify-between gap-2 mb-3">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
+                                        ${ev.badge}
+                                    </span>
+                                    <span class="text-[11px] text-slate-400 font-medium">${ev.stageLabel}</span>
+                                </div>
+                                <h4 class="font-display text-lg font-bold text-white group-hover:text-amberaccent transition">${ev.name}</h4>
+                                <p class="text-xs text-slate-400 mt-1 mb-4">${ev.subtitle}</p>
+                            </div>
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                                <div class="font-display text-xl font-bold text-amberaccent">${priceDisplay}</div>
+                                <button type="button" onclick="openEventOrder('${ev.id}')"
+                                        class="px-3.5 py-2 rounded-xl ${
+                                            isDespot
+                                                ? 'bg-amberaccent hover:bg-amberhover text-obsidian font-bold'
+                                                : 'bg-white/10 hover:bg-amberaccent text-white hover:text-obsidian border border-white/15 hover:border-amberaccent font-semibold'
+                                        } text-xs transition shrink-0">
+                                    Pesan Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else if (activeEventTab === 'echoes') {
+                banner.innerHTML = `
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amberaccent/15 border border-amberaccent/30 flex items-center justify-center text-amberaccent shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider font-bold text-amberaccent">Info Tarif Echoes of War</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">
+                                Normal: Rp3.000 • Hard: Rp5.000 • Brutal: Rp7.000 / Stage
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                                Pilih salah satu dari 20 stage di bawah ini, lalu tentukan tingkat kesulitan (Normal, Hard, atau Brutal) di formulir pesanan.
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4';
+                container.innerHTML = echoesStages.map((stageName, idx) => `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-amberaccent/40 transition group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/5 text-slate-300 border border-white/10">
+                                    Stage ${idx + 1}
+                                </span>
+                                <span class="text-[10px] text-amberaccent font-semibold">Normal/Hard/Brutal</span>
+                            </div>
+                            <h4 class="font-display text-base font-bold text-white group-hover:text-amberaccent transition leading-snug mb-4">${stageName}</h4>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                            <div class="font-display text-base font-bold text-amberaccent">Rp3.000 – Rp7.000</div>
+                            <button type="button" onclick="openEchoesOrder('${stageName.replace(/'/g, "\\'")}')"
+                                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amberaccent text-white hover:text-obsidian border border-white/15 hover:border-amberaccent text-xs font-semibold transition shrink-0">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                banner.innerHTML = `
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amberaccent/15 border border-amberaccent/30 flex items-center justify-center text-amberaccent shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider font-bold text-amberaccent">Info Tarif Etchspace Salvage</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">
+                                Dari Awal: Rp50.000 • Mid-End: Rp15.000 – Rp20.000
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                                Harga Mid-End disesuaikan dengan kondisi dan sisa progres akun Anda saat konfirmasi di WhatsApp.
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+                container.innerHTML = etchspacePackages.map(pkg => `
+                    <div class="${pkg.highlight ? 'glass-card-active' : 'glass-card hover:border-amberaccent/40 transition'} rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                                pkg.highlight ? 'bg-amberaccent text-obsidian' : 'bg-white/10 text-slate-300 border border-white/10'
+                            } mb-4">
+                                ${pkg.badge}
+                            </span>
+                            <h4 class="font-display text-2xl font-bold text-white">${pkg.name}</h4>
+                            <p class="text-sm text-slate-400 mt-2 mb-6">${pkg.desc}</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-amberaccent">${pkg.price}</div>
+                            <button type="button" onclick="openEtchspaceOrder('${pkg.id}')"
+                                    class="px-5 py-2.5 rounded-xl ${
+                                        pkg.highlight
+                                            ? 'bg-amberaccent hover:bg-amberhover text-obsidian font-bold shadow-lg shadow-amberaccent/20'
+                                            : 'bg-white/10 hover:bg-amberaccent text-white hover:text-obsidian border border-white/15 hover:border-amberaccent font-semibold'
+                                    } text-sm transition">
+                                Pesan Sekarang
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Ganti tab Region Exploration
+        function switchExplorationTab(regionKey) {
+            activeExplorationRegion = regionKey;
+
+            const tabValley = document.getElementById('tab-valley');
+            const tabWuling = document.getElementById('tab-wuling');
+
+            const activeClasses = ['bg-amberaccent', 'text-obsidian', 'border-amberaccent', 'shadow-lg', 'shadow-amberaccent/15'];
+            const inactiveClasses = ['bg-white/5', 'text-slate-300', 'border-white/10', 'hover:border-amberaccent/50', 'hover:text-white'];
+
+            if (regionKey === 'valley') {
+                tabValley.classList.add(...activeClasses);
+                tabValley.classList.remove(...inactiveClasses);
+                tabWuling.classList.remove(...activeClasses);
+                tabWuling.classList.add(...inactiveClasses);
+            } else {
+                tabWuling.classList.add(...activeClasses);
+                tabWuling.classList.remove(...inactiveClasses);
+                tabValley.classList.remove(...activeClasses);
+                tabValley.classList.add(...inactiveClasses);
+            }
+
+            renderExplorationContent();
+        }
+
+        // Render konten Exploration (Paket Borongan + Daftar Satuan)
+        function renderExplorationContent() {
+            const data = explorationData[activeExplorationRegion];
+            const container = document.getElementById('exploration-content');
+
+            const areasHtml = data.areas.map(area => `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-amberaccent/40 transition group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h4 class="font-display text-lg font-bold text-white group-hover:text-amberaccent transition">${area.name}</h4>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/5 text-slate-300 border border-white/10 shrink-0">
+                                Satuan
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs text-slate-400 mb-4">
+                            <span class="text-amberaccent font-bold">✓</span>
+                            <span>Aurylene & Chest</span>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div class="font-display text-xl font-bold text-amberaccent">${area.price}</div>
+                        <button type="button" onclick="openExplorationOrder('${activeExplorationRegion}', '${area.name.replace(/'/g, "\\'")}', '${area.price}', false)"
+                                class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-amberaccent text-white hover:text-obsidian border border-white/15 hover:border-amberaccent text-xs font-semibold transition">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <!-- Paket Borongan -->
+                <div class="glass-card-active rounded-2xl p-6 sm:p-7 mb-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-44 h-44 bg-amberaccent/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amberaccent text-obsidian">
+                                    Paket Borongan
+                                </span>
+                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    ${data.bundle.savings}
+                                </span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${data.bundle.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 flex items-center gap-2">
+                                <span class="text-amberaccent font-bold">✓</span>
+                                <span>Fasilitas: ${data.bundle.facility}</span>
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-start sm:items-center gap-4 shrink-0">
+                            <div class="md:text-right">
+                                <div class="text-xs text-slate-400 line-through">Normal ${data.bundle.normalPrice}</div>
+                                <div class="font-display text-3xl font-bold text-amberaccent leading-tight">${data.bundle.price}</div>
+                            </div>
+                            <button type="button" onclick="openExplorationOrder('${activeExplorationRegion}', '${data.bundle.name.replace(/'/g, "\\'")}', '${data.bundle.price}', true)"
+                                    class="px-5 py-3 rounded-xl bg-amberaccent hover:bg-amberhover text-obsidian font-bold text-sm transition shadow-lg shadow-amberaccent/20 shrink-0">
+                                Pesan Borongan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Area Satuan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${areasHtml}
+                </div>
+            `;
+        }
+
+        // Buka halaman placeholder untuk kategori yang belum tersedia
+        function openPlaceholder(categoryName) {
+            const titleEl = document.getElementById('placeholder-title');
+            const descEl = document.getElementById('placeholder-desc');
+            const waEl = document.getElementById('placeholder-wa-link');
+
+            if (titleEl) titleEl.textContent = categoryName;
+            if (descEl) descEl.textContent = `Layanan ${categoryName} sedang disiapkan. Hubungi WhatsApp untuk request khusus.`;
+            if (waEl) {
+                const waText = encodeURIComponent(`Halo Admin ÆTHER JOKI, saya ingin bertanya / request khusus untuk layanan ${categoryName} (Arknights: Endfield).`);
+                waEl.href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+            }
+
+            navigateTo('placeholder');
+        }
+
+        // Pilih durasi pada kartu paket Rawat Akun
+        function selectDuration(pkgId, durationIndex) {
+            const pkg = rawatAkunPackages.find(p => p.id === pkgId);
+            if (!pkg) return;
+            pkg.selectedIndex = durationIndex;
+            renderPackages();
+        }
+
+        // Render kartu paket Rawat Akun
+        function renderPackages() {
+            const container = document.getElementById('packages-container');
+            if (!container) return;
+
+            container.innerHTML = rawatAkunPackages.map(pkg => {
+                const activeDuration = pkg.durations[pkg.selectedIndex];
+                const cardClass = pkg.highlight ? 'glass-card-active relative' : 'glass-card';
+
+                const facilitiesHtml = pkg.facilities.map(item => `
+                    <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                        <span class="text-amberaccent font-bold mt-0.5">✓</span>
+                        <span>${item}</span>
+                    </li>
+                `).join('');
+
+                const durationsHtml = pkg.durations.map((dur, idx) => {
+                    const isSelected = idx === pkg.selectedIndex;
+                    const btnClass = isSelected
+                        ? 'bg-amberaccent text-obsidian border-amberaccent font-bold shadow-sm'
+                        : 'bg-white/5 text-slate-300 border-white/10 hover:border-amberaccent/50 hover:text-white';
+                    return `
+                        <button type="button" onclick="selectDuration('${pkg.id}', ${idx})"
+                                class="px-2.5 py-2 rounded-lg border text-xs transition ${btnClass}">
+                            ${dur.label}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="${cardClass} rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                                    pkg.highlight 
+                                        ? 'bg-amberaccent text-obsidian' 
+                                        : 'bg-white/10 text-slate-300 border border-white/10'
+                                }">
+                                    ${pkg.badge}
+                                </span>
+                            </div>
+
+                            <h3 class="font-display text-2xl font-bold text-white">${pkg.name}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${pkg.note}</p>
+
+                            <!-- Price Display -->
+                            <div class="mt-5 pb-5 border-b border-white/10">
+                                <div class="text-xs text-slate-400 mb-1">Harga (${activeDuration.label})</div>
+                                <div class="font-display text-3xl font-bold text-amberaccent tracking-tight">
+                                    ${activeDuration.price}
+                                </div>
+                            </div>
+
+                            <!-- Duration Selector -->
+                            <div class="mt-5">
+                                <div class="text-xs font-semibold text-slate-300 mb-2">Pilih Durasi:</div>
+                                <div class="grid ${pkg.durations.length === 4 ? 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-2' : 'grid-cols-3'} gap-2">
+                                    ${durationsHtml}
+                                </div>
+                            </div>
+
+                            <!-- Facilities -->
+                            <div class="mt-6">
+                                <div class="text-xs font-semibold text-slate-300 mb-3">Fasilitas:</div>
+                                <ul class="space-y-2.5">
+                                    ${facilitiesHtml}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openOrderModal('${pkg.id}')"
+                                class="mt-7 w-full py-3 rounded-xl font-bold text-sm transition ${
+                                    pkg.highlight
+                                        ? 'bg-amberaccent hover:bg-amberhover text-obsidian shadow-lg shadow-amberaccent/20'
+                                        : 'bg-white/10 hover:bg-amberaccent text-white hover:text-obsidian border border-white/15 hover:border-amberaccent'
+                                }">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Buka Modal Checkout WhatsApp (Rawat Akun)
+        function openOrderModal(pkgId) {
+            const pkg = rawatAkunPackages.find(p => p.id === pkgId);
+            if (!pkg) return;
+
+            const dur = pkg.durations[pkg.selectedIndex];
+            activeOrder = {
+                serviceLabel: 'Rawat Akun',
+                packageId: pkg.id,
+                packageName: pkg.name,
+                duration: dur.label,
+                price: dur.price
+            };
+
+            document.getElementById('modal-service-label').textContent = activeOrder.serviceLabel;
+            document.getElementById('modal-pkg-name').textContent = activeOrder.packageName;
+            const durationEl = document.getElementById('modal-pkg-duration');
+            durationEl.textContent = `Durasi: ${activeOrder.duration}`;
+            durationEl.classList.remove('hidden');
+            document.getElementById('modal-pkg-price').textContent = activeOrder.price;
+
+            // Tampilkan kolom Request Tambahan hanya untuk Premium Package
+            const requestWrapper = document.getElementById('request-field-wrapper');
+            const requestInput = document.getElementById('input-request');
+            if (pkg.id === 'premium') {
+                requestWrapper.classList.remove('hidden');
+            } else {
+                requestWrapper.classList.add('hidden');
+                requestInput.value = '';
+            }
+            // Sembunyikan pilihan jumlah stage & tingkat kesulitan (khusus Event)
+            document.getElementById('stage-count-wrapper').classList.add('hidden');
+            document.getElementById('difficulty-wrapper').classList.add('hidden');
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Buka Modal Checkout WhatsApp (Exploration)
+        function openExplorationOrder(regionKey, areaName, price, isBundle) {
+            const regionTitle = explorationData[regionKey].title;
+            activeOrder = {
+                serviceLabel: `Exploration — ${regionTitle}`,
+                packageId: isBundle ? `explore-bundle-${regionKey}` : `explore-area-${regionKey}`,
+                packageName: areaName,
+                duration: '',
+                price: price
+            };
+
+            document.getElementById('modal-service-label').textContent = activeOrder.serviceLabel;
+            document.getElementById('modal-pkg-name').textContent = activeOrder.packageName;
+            const durationEl = document.getElementById('modal-pkg-duration');
+            durationEl.textContent = 'Fasilitas: Aurylene & Chest';
+            durationEl.classList.remove('hidden');
+            // Sembunyikan kolom Request Tambahan, Jumlah Stage & Tingkat Kesulitan
+            const requestWrapper = document.getElementById('request-field-wrapper');
+            const requestInput = document.getElementById('input-request');
+            requestWrapper.classList.add('hidden');
+            requestInput.value = '';
+            document.getElementById('stage-count-wrapper').classList.add('hidden');
+            document.getElementById('difficulty-wrapper').classList.add('hidden');
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Buka Modal Checkout WhatsApp (Event — Umbral Monument)
+        function openEventOrder(eventId) {
+            const ev = umbralEvents.find(e => e.id === eventId);
+            if (!ev) return;
+
+            const requestWrapper = document.getElementById('request-field-wrapper');
+            requestWrapper.classList.add('hidden');
+            document.getElementById('input-request').value = '';
+            document.getElementById('difficulty-wrapper').classList.add('hidden');
+
+            const stageWrapper = document.getElementById('stage-count-wrapper');
+            const stageLabelEl = document.getElementById('stage-count-label');
+            const stageSelect = document.getElementById('input-stage-count');
+            const durationEl = document.getElementById('modal-pkg-duration');
+
+            const unitName = ev.unitLabel || 'Stage';
+            const modeDesc = ev.unitLabel ? '' : ' (Normal & Hard)';
+            if (stageLabelEl) {
+                stageLabelEl.textContent = `Jumlah ${unitName}${modeDesc} — ${formatRupiah(ev.pricePerStage)} / ${unitName}`;
+            }
+
+            stageSelect.innerHTML = Array.from({ length: ev.stageCount }, (_, i) => {
+                const count = i + 1;
+                return `<option value="${count}" class="bg-slatepanel text-white">${count} ${unitName} — ${formatRupiah(count * ev.pricePerStage)}</option>`;
+            }).join('');
+            stageSelect.value = '1';
+            stageWrapper.classList.remove('hidden');
+
+            activeOrder = {
+                serviceLabel: 'Event — Umbral Monument',
+                packageId: `event-${ev.id}`,
+                packageName: ev.name,
+                duration: `1 ${unitName}${modeDesc}`,
+                price: formatRupiah(ev.pricePerStage),
+                stageCountSelected: 1,
+                unitPrice: ev.pricePerStage,
+                unitLabel: unitName,
+                modeDesc: modeDesc
+            };
+            durationEl.textContent = activeOrder.duration;
+
+            document.getElementById('modal-service-label').textContent = activeOrder.serviceLabel;
+            document.getElementById('modal-pkg-name').textContent = activeOrder.packageName;
+            durationEl.classList.remove('hidden');
+            document.getElementById('modal-pkg-price').textContent = activeOrder.price;
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Buka Modal Checkout WhatsApp (Event — Echoes of War)
+        function openEchoesOrder(stageName) {
+            document.getElementById('request-field-wrapper').classList.add('hidden');
+            document.getElementById('input-request').value = '';
+            document.getElementById('stage-count-wrapper').classList.add('hidden');
+
+            const diffWrapper = document.getElementById('difficulty-wrapper');
+            const diffSelect = document.getElementById('input-difficulty');
+            diffSelect.value = 'Normal';
+            diffWrapper.classList.remove('hidden');
+
+            activeOrder = {
+                serviceLabel: 'Event — Echoes of War',
+                packageId: 'echoes-stage',
+                packageName: stageName,
+                duration: 'Kesulitan: Normal',
+                price: 'Rp3.000'
+            };
+
+            document.getElementById('modal-service-label').textContent = activeOrder.serviceLabel;
+            document.getElementById('modal-pkg-name').textContent = activeOrder.packageName;
+            const durationEl = document.getElementById('modal-pkg-duration');
+            durationEl.textContent = activeOrder.duration;
+            durationEl.classList.remove('hidden');
+            document.getElementById('modal-pkg-price').textContent = activeOrder.price;
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Update detail kesulitan & harga Echoes of War di modal
+        function updateEchoesModalDetail() {
+            const diff = document.getElementById('input-difficulty').value;
+            const priceMap = { Normal: 'Rp3.000', Hard: 'Rp5.000', Brutal: 'Rp7.000' };
+            const price = priceMap[diff] || 'Rp3.000';
+            activeOrder.duration = `Kesulitan: ${diff}`;
+            activeOrder.price = price;
+            document.getElementById('modal-pkg-duration').textContent = activeOrder.duration;
+            document.getElementById('modal-pkg-price').textContent = activeOrder.price;
+        }
+
+        // Update total harga Umbral Monument saat jumlah stage/boss berubah
+        function updateEventModalTotal() {
+            const count = parseInt(document.getElementById('input-stage-count').value, 10) || 1;
+            const unitPrice = activeOrder.unitPrice || 5000;
+            const unitLabel = activeOrder.unitLabel || 'Stage';
+            const modeDesc = activeOrder.modeDesc || '';
+            const total = count * unitPrice;
+
+            activeOrder.stageCountSelected = count;
+            activeOrder.duration = `${count} ${unitLabel}${modeDesc}`;
+            activeOrder.price = formatRupiah(total);
+
+            document.getElementById('modal-pkg-duration').textContent = activeOrder.duration;
+            document.getElementById('modal-pkg-price').textContent = activeOrder.price;
+        }
+
+        // Buka Modal Checkout WhatsApp (Event — Etchspace Salvage)
+        function openEtchspaceOrder(pkgId) {
+            const pkg = etchspacePackages.find(p => p.id === pkgId);
+            if (!pkg) return;
+
+            document.getElementById('request-field-wrapper').classList.add('hidden');
+            document.getElementById('input-request').value = '';
+            document.getElementById('stage-count-wrapper').classList.add('hidden');
+            document.getElementById('difficulty-wrapper').classList.add('hidden');
+
+            activeOrder = {
+                serviceLabel: 'Event — Etchspace Salvage',
+                packageId: pkg.id,
+                packageName: pkg.name,
+                duration: pkg.badge,
+                price: pkg.price
+            };
+
+            document.getElementById('modal-service-label').textContent = activeOrder.serviceLabel;
+            document.getElementById('modal-pkg-name').textContent = activeOrder.packageName;
+            const durationEl = document.getElementById('modal-pkg-duration');
+            durationEl.textContent = `Kategori: ${activeOrder.duration}`;
+            durationEl.classList.remove('hidden');
+            document.getElementById('modal-pkg-price').textContent = activeOrder.price;
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Tutup Modal Checkout
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Kirim pesan terformat ke WhatsApp
+        function submitOrderToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('input-name').value.trim();
+            const request = document.getElementById('input-request').value.trim();
+            const notes = document.getElementById('input-notes').value.trim() || '-';
+
+            let requestLine = '';
+            if (activeOrder.packageId === 'premium' && request) {
+                requestLine = `\n• Request Tambahan: ${request}`;
+            }
+
+            let detailBlock = '';
+            if (activeOrder.serviceLabel === 'Rawat Akun') {
+                detailBlock = `• Layanan: Rawat Akun
+• Paket: ${activeOrder.packageName}
+• Durasi: ${activeOrder.duration}
+• Estimasi Harga: ${activeOrder.price}`;
+            } else if (activeOrder.serviceLabel.startsWith('Event')) {
+                detailBlock = `• Layanan: ${activeOrder.serviceLabel}
+• Seri Event: ${activeOrder.packageName}
+• Jumlah / Detail: ${activeOrder.duration}
+• Estimasi Harga: ${activeOrder.price}`;
+            } else {
+                detailBlock = `• Layanan: ${activeOrder.serviceLabel}
+• Area / Paket: ${activeOrder.packageName}
+• Fasilitas: Aurylene & Chest
+• Estimasi Harga: ${activeOrder.price}`;
+            }
+
+            const message = 
+`Halo Admin *ÆTHER JOKI*! Saya ingin memesan layanan joki *Arknights: Endfield*.
+
+*Detail Pesanan:*
+${detailBlock}
+
+*Data Pemesan:*
+• Nama / Username: ${name}${requestLine}
+• Catatan: ${notes}
+
+Mohon konfirmasi ketersediaan slot & detail pembayarannya. Terima kasih!`;
+
+            const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            closeOrderModal();
+        }
+
+        // Tutup modal saat klik area luar
+        document.getElementById('order-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'order-modal') closeOrderModal();
+        });
+
+        // Inisialisasi awal
+        renderPackages();
+        renderExplorationContent();
+        renderEventContent();
+    </script>
+</body>
+</html>
